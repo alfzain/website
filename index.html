@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALF ZAIN TECHNICAL SERVICE — Signage, LED Screens &amp; Branding | Dubai, UAE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            ink: '#1F1A1B',
+            muted: '#574D4F',
+            gold: {
+              400: '#C89B2B',
+              500: '#A67C18',
+              600: '#855F0C',
+              700: '#694908'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      /* Warm Sunlit Fluid Glass Palette matching reference */
+      --fluid-bg: linear-gradient(135deg, #EFE7DF 0%, #DFD1CC 42%, #C4B3B0 74%, #A59393 100%);
+      --glass-fill: linear-gradient(145deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 250, 246, 0.12) 100%);
+      --glass-fill-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.10) 50%, rgba(255, 248, 240, 0.20) 100%);
+      --glass-rim: rgba(255, 255, 255, 0.74);
+      --glass-outer-edge: rgba(118, 96, 95, 0.28);
+      --glass-shadow:
+        0 20px 38px -12px rgba(68, 52, 52, 0.22),
+        0 8px 18px -6px rgba(68, 52, 52, 0.14),
+        inset 0 2px 2px rgba(255, 255, 255, 0.82),
+        inset 0 -2px 5px rgba(115, 92, 92, 0.16),
+        inset 1px 0 1px rgba(255, 255, 255, 0.55);
+      --glass-shadow-hover:
+        0 28px 52px -14px rgba(68, 52, 52, 0.30),
+        0 12px 24px -8px rgba(176, 138, 224, 0.20),
+        inset 0 2.5px 3px rgba(255, 255, 255, 0.94),
+        inset 0 -2px 6px rgba(115, 92, 92, 0.20),
+        inset 1px 0 2px rgba(255, 255, 255, 0.72);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--fluid-bg);
+      background-attachment: fixed;
+      color: #1F1A1B;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Fixed Full-Bleed Background Video (Locked in place while page scrolls, fills left/right/top) */
+    .bg-video-stage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: var(--fluid-bg);
+    }
+    .bg-video-media {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transform: scale(1.02);
+      filter: saturate(1.08) contrast(1.02) brightness(0.98);
+    }
+    .bg-video-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(239, 231, 223, 0.48) 0%,
+        rgba(223, 209, 204, 0.40) 45%,
+        rgba(196, 179, 176, 0.44) 75%,
+        rgba(165, 147, 147, 0.50) 100%
+      );
+    }
+
+    /* Sunlit Diagonal Shadow & Soft Caustic Light Backdrop (Reference Inspired) */
+    .fluid-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.48;
+      mix-blend-mode: soft-light;
+    }
+    /* Diagonal sunlit shadow bands like the reference photo */
+    .sun-beam-1 {
+      position: absolute;
+      top: -25%;
+      left: -15%;
+      width: 68%;
+      height: 160%;
+      background: linear-gradient(125deg, rgba(255, 250, 245, 0.55) 0%, rgba(255, 248, 242, 0.18) 45%, transparent 72%);
+      transform: rotate(-18deg);
+      filter: blur(22px);
+      animation: beamSway 18s ease-in-out infinite alternate;
+    }
+    .sun-shadow-1 {
+      position: absolute;
+      top: -20%;
+      right: -12%;
+      width: 55%;
+      height: 150%;
+      background: linear-gradient(130deg, transparent 15%, rgba(88, 70, 72, 0.22) 65%, rgba(72, 56, 58, 0.34) 100%);
+      transform: rotate(-16deg);
+      filter: blur(28px);
+      animation: beamSwayRev 22s ease-in-out infinite alternate;
+    }
+    .sun-shadow-2 {
+      position: absolute;
+      bottom: -30%;
+      left: -18%;
+      width: 48%;
+      height: 95%;
+      background: linear-gradient(50deg, rgba(84, 68, 68, 0.26) 0%, rgba(84, 68, 68, 0.10) 48%, transparent 75%);
+      transform: rotate(22deg);
+      filter: blur(26px);
+    }
+    /* Subtle prismatic caustic blooms behind clear glass */
+    .caustic-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      will-change: transform;
+    }
+    .caustic-lavender {
+      width: 460px;
+      height: 460px;
+      top: 10%;
+      left: 12%;
+      background: radial-gradient(circle, rgba(186, 152, 244, 0.34) 0%, rgba(210, 178, 255, 0.08) 60%, transparent 78%);
+      animation: driftA 20s ease-in-out infinite alternate;
+    }
+    .caustic-mint {
+      width: 480px;
+      height: 480px;
+      bottom: 12%;
+      right: 10%;
+      background: radial-gradient(circle, rgba(146, 224, 166, 0.32) 0%, rgba(168, 232, 186, 0.08) 60%, transparent 78%);
+      animation: driftB 24s ease-in-out infinite alternate;
+    }
+    .caustic-pearl {
+      width: 520px;
+      height: 520px;
+      top: 42%;
+      left: 44%;
+      background: radial-gradient(circle, rgba(255, 244, 224, 0.45) 0%, rgba(235, 206, 148, 0.14) 55%, transparent 78%);
+      animation: driftC 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes beamSway {
+      0% { transform: rotate(-18deg) translate3d(0, 0, 0); }
+      100% { transform: rotate(-15deg) translate3d(40px, 20px, 0); }
+    }
+    @keyframes beamSwayRev {
+      0% { transform: rotate(-16deg) translate3d(0, 0, 0); }
+      100% { transform: rotate(-19deg) translate3d(-35px, 25px, 0); }
+    }
+    @keyframes driftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(90px, 65px, 0) scale(1.12); }
+    }
+    @keyframes driftB {
+      0% { transform: translate3d(0, 0, 0) scale(1.04); }
+      100% { transform: translate3d(-85px, -70px, 0) scale(0.94); }
+    }
+    @keyframes driftC {
+      0% { transform: translate3d(-40px, -20px, 0) scale(0.96); }
+      100% { transform: translate3d(60px, 50px, 0) scale(1.10); }
+    }
+
+    /* Pure Transparent Clear Fluid Glass Surface */
+    .liquid-glass {
+      position: relative;
+      background: var(--glass-fill);
+      backdrop-filter: blur(8px) saturate(165%) brightness(1.08);
+      -webkit-backdrop-filter: blur(8px) saturate(165%) brightness(1.08);
+      border: 1.5px solid var(--glass-rim);
+      outline: 1px solid var(--glass-outer-edge);
+      box-shadow: var(--glass-shadow);
+      overflow: hidden;
+      transition:
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.35s ease,
+        box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        background 0.35s ease;
+    }
+
+    /* Reference-style Tinted Fluid Glass Pills (Lavender, Mint, Warm Gold) */
+    .fluid-pill-lavender {
+      background: linear-gradient(180deg, rgba(206, 186, 248, 0.56) 0%, rgba(168, 134, 238, 0.42) 60%, rgba(198, 168, 252, 0.58) 100%);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      color: #231936;
+      box-shadow:
+        0 14px 28px -8px rgba(154, 110, 224, 0.42),
+        0 4px 10px -2px rgba(96, 68, 152, 0.18),
+        inset 0 2px 3px rgba(255, 255, 255, 0.88),
+        inset 0 -3px 8px rgba(132, 92, 214, 0.26);
+    }
+    .fluid-pill-lavender:hover {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+      box-shadow:
+        0 20px 34px -8px rgba(154, 110, 224, 0.52),
+        inset 0 2px 4px rgba(255, 255, 255, 0.96);
+    }
+
+    .fluid-pill-mint {
+      background: linear-gradient(180deg, rgba(182, 232, 184, 0.62) 0%, rgba(136, 210, 150, 0.48) 60%, rgba(162, 228, 174, 0.64) 100%);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      color: #13311B;
+      box-shadow:
+        0 14px 28px -8px rgba(92, 182, 118, 0.40),
+        0 4px 10px -2px rgba(48, 120, 72, 0.16),
+        inset 0 2px 3px rgba(255, 255, 255, 0.88),
+        inset 0 -3px 8px rgba(72, 160, 96, 0.24);
+    }
+    .fluid-pill-mint:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+      box-shadow:
+        0 20px 34px -8px rgba(92, 182, 118, 0.52),
+        inset 0 2px 4px rgba(255, 255, 255, 0.96);
+    }
+
+    .fluid-pill-gold {
+      background: linear-gradient(180deg, rgba(246, 220, 146, 0.72) 0%, rgba(214, 172, 68, 0.56) 58%, rgba(242, 210, 124, 0.68) 100%);
+      backdrop-filter: blur(20px) saturate(175%);
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      color: #241904;
+      box-shadow:
+        0 14px 28px -8px rgba(176, 134, 34, 0.38),
+        0 4px 10px -2px rgba(112, 82, 14, 0.16),
+        inset 0 2px 3px rgba(255, 255, 255, 0.90),
+        inset 0 -3px 8px rgba(152, 112, 20, 0.22);
+    }
+    .fluid-pill-gold:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+    }
+
+    /* Interactive Cursor Specular Spotlight */
+    .glass-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        380px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.58),
+        rgba(220, 198, 255, 0.18) 36%,
+        transparent 68%
+      );
+      transition: opacity 0.35s ease;
+      z-index: 2;
+    }
+    .glass-box:hover::before {
+      opacity: 1;
+    }
+
+    /* Diagonal Crystal Specular Glint Sweep */
+    .glass-box::after {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -135%;
+      width: 60%;
+      height: 220%;
+      background: linear-gradient(
+        105deg,
+        transparent 18%,
+        rgba(255, 255, 255, 0.52) 48%,
+        rgba(255, 255, 255, 0.22) 55%,
+        transparent 82%
+      );
+      transform: rotate(18deg);
+      pointer-events: none;
+      transition: left 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 2;
+    }
+    .glass-box:hover::after {
+      left: 165%;
+    }
+
+    .glass-box:hover {
+      background: var(--glass-fill-hover);
+      border-color: rgba(255, 255, 255, 0.88);
+      box-shadow: var(--glass-shadow-hover);
+    }
+
+    .glass-box > * {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Clear Fluid Glass Navigation Bar */
+    .glass-nav {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(244, 236, 232, 0.08) 100%);
+      backdrop-filter: blur(11px) saturate(175%);
+      -webkit-backdrop-filter: blur(11px) saturate(175%);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.58);
+      box-shadow: 0 10px 30px -10px rgba(72, 54, 54, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    /* Clear Fluid Glass Inputs */
+    .glass-input {
+      background: rgba(255, 255, 255, 0.30);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1.5px solid rgba(255, 255, 255, 0.62);
+      box-shadow: inset 0 2px 5px rgba(84, 66, 66, 0.08), 0 1px 0 rgba(255, 255, 255, 0.7);
+      color: #1F1A1B;
+    }
+    .glass-input:focus {
+      outline: none;
+      border-color: rgba(166, 124, 24, 0.72);
+      background: rgba(255, 255, 255, 0.48);
+      box-shadow: 0 0 0 3px rgba(186, 152, 244, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+    }
+    .glass-input option {
+      background-color: #EFE7DF;
+      color: #1F1A1B;
+    }
+
+    /* Trending Scroll-Triggered Spring Entrance */
+    .reveal-box {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(0.965);
+      filter: blur(6px);
+      transition:
+        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.35s ease,
+        box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        background 0.35s ease;
+    }
+    .reveal-box.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0);
+    }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    .hero-float {
+      animation: heroFloat 6.5s ease-in-out infinite;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #8F6508 0%, #B8861A 48%, #6D4A04 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .project-card img {
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .tab-active {
+      background: linear-gradient(180deg, rgba(206, 186, 248, 0.65) 0%, rgba(168, 134, 238, 0.48) 100%) !important;
+      color: #1F1633 !important;
+      border-color: rgba(255, 255, 255, 0.85) !important;
+      font-weight: 700;
+      box-shadow: 0 10px 24px -6px rgba(154, 110, 224, 0.42), inset 0 2px 2px rgba(255, 255, 255, 0.90) !important;
+    }
+
+    
+    /* Unique Company Partner Choreography: Invisible-to-Visible Cutout + Multi-Area Assembly */
+    .partner-cutout-reveal {
+      opacity: 0;
+      filter: blur(22px) brightness(1.32) contrast(0.92);
+      transform: scale(0.93);
+      transition:
+        opacity 1.35s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.35s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, filter, transform;
+    }
+    .partner-stage.partner-active .partner-cutout-reveal {
+      opacity: 1;
+      filter: blur(0px) brightness(1) contrast(1) drop-shadow(0 24px 28px rgba(48, 34, 34, 0.28));
+      transform: scale(1);
+    }
+
+    .partner-aura {
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 1.6s ease, transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .partner-stage.partner-active .partner-aura {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .partner-fly {
+      opacity: 0;
+      filter: blur(8px);
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform, filter;
+    }
+    .fly-top { transform: translate3d(0, -54px, 0); }
+    .fly-right { transform: translate3d(84px, 0, 0); }
+    .fly-bottom-left { transform: translate3d(-58px, 38px, 0); }
+    .fly-top-right { transform: translate3d(72px, -40px, 0); }
+    .fly-bottom-right { transform: translate3d(72px, 46px, 0); }
+    .fly-bottom { transform: translate3d(0, 62px, 0); }
+
+    .partner-stage.partner-active .partner-fly {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translate3d(0, 0, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sun-beam-1, .sun-shadow-1, .caustic-orb, .hero-float { animation: none !important; }
+      .reveal-box { opacity: 1 !important; transform: none !important; filter: none !important; }
+    }
+  
+    /* Cinematic Multi-Layer Parallax Scroll System (Inspired by Edge Dot Design Parallax) */
+    .parallax-layer {
+      will-change: transform, opacity;
+      transform-style: preserve-3d;
+    }
+    .parallax-stage {
+      perspective: 1200px;
+    }
+    /* Floating Right-Side Fluid Glass Scroll Progress Rail */
+    .scroll-rail {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 35;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 8px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.42), rgba(255,255,255,0.16));
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1.5px solid rgba(255,255,255,0.68);
+      box-shadow: 0 12px 30px -8px rgba(68,52,52,0.22), inset 0 1.5px 2px rgba(255,255,255,0.85);
+    }
+    @media (min-width: 1024px) {
+      .scroll-rail { display: flex; }
+    }
+    .rail-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: rgba(31, 26, 27, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      position: relative;
+    }
+    .rail-dot:hover {
+      background: rgba(166, 124, 24, 0.75);
+      transform: scale(1.25);
+    }
+    .rail-dot.active {
+      height: 24px;
+      background: linear-gradient(180deg, #B592F2 0%, #86D69A 100%);
+      box-shadow: 0 4px 12px rgba(154, 110, 224, 0.45);
+    }
+    /* Top Thin Liquid Scroll Progress Bar */
+    #scrollProgressBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #B592F2 0%, #D4AF37 50%, #7ED496 100%);
+      box-shadow: 0 0 12px rgba(181, 146, 242, 0.65);
+      transition: width 0.08s linear;
+    }
+
+
+    /* Fixed Locked Full-Bleed Background Video (fills top, left, right & locks on scroll) */
+    .bg-video-layer {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bg-video-el {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: saturate(1.08) contrast(1.02);
+    }
+    .bg-video-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(239, 231, 223, 0.56) 0%,
+        rgba(223, 209, 204, 0.46) 45%,
+        rgba(196, 179, 176, 0.48) 75%,
+        rgba(165, 147, 147, 0.54) 100%
+      );
+    }
+    .glass-readable {
+      text-shadow: 0 1px 12px rgba(255, 252, 248, 0.55);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-purple-300/60 selection:text-ink">
+
+  <!-- Liquid Scroll Progress Bar -->
+  <div id="scrollProgressBar" aria-hidden="true"></div>
+
+  <!-- Right-Side Fluid Glass Parallax Section Rail -->
+  <aside class="scroll-rail" aria-label="Section Navigation">
+    <a href="#home" class="rail-dot active" data-rail="home" title="Home"></a>
+    <a href="#about" class="rail-dot" data-rail="about" title="About"></a>
+    <a href="#services" class="rail-dot" data-rail="services" title="Services"></a>
+    <a href="#approach" class="rail-dot" data-rail="approach" title="Approach"></a>
+    <a href="#projects" class="rail-dot" data-rail="projects" title="Projects"></a>
+    <a href="#archive" class="rail-dot" data-rail="archive" title="Portfolio"></a>
+    <a href="#clients" class="rail-dot" data-rail="clients" title="Clients"></a>
+    <a href="#contact" class="rail-dot" data-rail="contact" title="Contact"></a>
+  </aside>
+
+
+  <!-- Locked Full-Bleed Background Video (fills top, left & right; stays locked while scrolling) -->
+  <div class="bg-video-layer" aria-hidden="true">
+    <video id="bgVideo" class="bg-video-el" autoplay loop muted playsinline poster="assets/bg_video_poster.jpg" src="assets/bg_video.mp4"></video>
+    <div class="bg-video-veil"></div>
+  </div>
+
+  <!-- Locked Full-Bleed Background Video (Stays fixed & playing while scrolling) -->
+  <div class="bg-video-stage" aria-hidden="true">
+    <video id="bgHeroVideo" class="bg-video-media" autoplay muted loop playsinline preload="auto" poster="assets/bg_hero_poster.jpg">
+      <source src="assets/bg_hero_video.mp4" type="video/mp4" />
+    </video>
+    <div class="bg-video-veil"></div>
+  </div>
+
+  <!-- Sunlit Diagonal Shadow & Caustic Fluid Glass Backdrop -->
+  <div class="fluid-backdrop" aria-hidden="true">
+    <div class="sun-beam-1" style="opacity:0.55;"></div>
+    <div class="sun-shadow-1" style="opacity:0.45;"></div>
+    <div class="caustic-orb caustic-lavender" style="opacity:0.45;"></div>
+    <div class="caustic-orb caustic-mint" style="opacity:0.45;"></div>
+  </div>
+
+  <!-- Main Foreground Wrapper -->
+  <div class="relative z-10">
+
+    <!-- Sticky Clear Fluid Glass Navigation -->
+    <header class="fixed top-0 inset-x-0 z-40 glass-nav">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-20">
+          <!-- Brand -->
+          <a href="#home" class="flex items-center gap-3 group shrink-0">
+            <img src="assets/logo.jpg" alt="ALF ZAIN Logo" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover border-2 border-white/75 shadow-md group-hover:scale-105 transition" />
+            <div class="leading-tight">
+              <div class="text-sm sm:text-base font-extrabold tracking-wider text-ink group-hover:text-gold-600 transition">ALF ZAIN</div>
+              <div class="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-gold-600 uppercase">Technical Service</div>
+            </div>
+          </a>
+
+          <!-- Desktop Links -->
+          <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-ink/80">
+            <a href="#home" class="hover:text-ink transition">Home</a>
+            <a href="#about" class="hover:text-ink transition">About</a>
+            <a href="#services" class="hover:text-ink transition">Services</a>
+            <a href="#approach" class="hover:text-ink transition">Approach</a>
+            <a href="#projects" class="hover:text-ink transition">Projects</a>
+            <a href="#archive" class="hover:text-ink transition">Portfolio</a>
+            <a href="#clients" class="hover:text-ink transition">Clients</a>
+            <a href="#contact" class="hover:text-ink transition">Contact</a>
+          </nav>
+
+          <!-- Actions -->
+          <div class="flex items-center gap-3">
+            <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full fluid-pill-lavender text-xs sm:text-sm font-bold transition">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Get a Quote</span>
+            </a>
+            <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl liquid-glass text-ink hover:text-gold-600 transition">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobileMenu" class="hidden lg:hidden border-t border-white/50 bg-[#EAE0D8]/85 backdrop-blur-2xl px-4 pt-3 pb-5 space-y-1">
+        <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-white/40">Home</a>
+        <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-white/40">About ALF ZAIN</a>
+        <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-white/40">What We Do</a>
+        <a href="#approach" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-white/40">Our Approach</a>
+        <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-white/40">Recent Projects (28)</a>
+        <a href="#archive" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-white/40">Original Portfolio</a>
+        <a href="#clients" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-white/40">Our Clients</a>
+        <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-full text-sm font-bold fluid-pill-lavender text-center mt-2">Contact &amp; Free Quote</a>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-24 sm:pt-28 pb-14 sm:pb-20 border-b border-white/35">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Main Fluid Glass Hero Container inspired by reference -->
+        <div class="liquid-glass rounded-[2.25rem] p-6 sm:p-10 lg:p-12 glass-readable">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left Copy -->
+            <div id="heroCopyLayer" class="lg:col-span-7 space-y-6 parallax-layer">
+              <div class="reveal-box is-visible inline-flex items-center gap-2 px-4 py-1.5 rounded-full liquid-glass text-ink text-xs font-bold tracking-wider uppercase">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-600"></i>
+                <span>Dubai, United Arab Emirates • Company Profile 2026</span>
+              </div>
+
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-ink leading-[1.06]">
+                ALF ZAIN <br />
+                <span class="gold-text">TECHNICAL SERVICE</span>
+              </h1>
+
+              <p class="text-sm sm:text-base font-bold tracking-[0.18em] text-muted uppercase">
+                Your Vision &nbsp;|&nbsp; Our Expertise &nbsp;|&nbsp; Complete Solutions
+              </p>
+
+              <p class="text-base sm:text-lg text-ink/80 max-w-2xl leading-relaxed font-medium">
+                Signage solutions for a brighter tomorrow. We deliver creative advertising, 3D illuminated signage, LED screen supply &amp; fixing, large-format printing, and bespoke interior branding across Dubai and the UAE.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full fluid-pill-lavender font-bold text-sm transition">
+                  <i data-lucide="images" class="w-4 h-4"></i>
+                  <span>Explore Recent Projects</span>
+                </a>
+                <a href="https://wa.me/971526082580" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full fluid-pill-mint font-bold text-sm transition">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>WhatsApp Us</span>
+                </a>
+                <a href="tel:+971526082580" class="liquid-glass glass-box inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-ink font-bold text-sm">
+                  <i data-lucide="phone" class="w-4 h-4 text-gold-600"></i>
+                  <span>+971 5260 82580</span>
+                </a>
+              </div>
+
+              <!-- Clear Fluid Glass Stats Strip -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-6 border-t border-white/45">
+                <div class="liquid-glass glass-box reveal-box is-visible rounded-3xl p-4" data-tilt>
+                  <div class="text-2xl font-black gold-text">05</div>
+                  <div class="text-xs text-muted mt-0.5 font-semibold">Core Divisions</div>
+                </div>
+                <div class="liquid-glass glass-box reveal-box is-visible rounded-3xl p-4" data-tilt style="transition-delay: 70ms;">
+                  <div class="text-2xl font-black gold-text">28+</div>
+                  <div class="text-xs text-muted mt-0.5 font-semibold">Featured Projects</div>
+                </div>
+                <div class="liquid-glass glass-box reveal-box is-visible rounded-3xl p-4" data-tilt style="transition-delay: 140ms;">
+                  <div class="text-2xl font-black gold-text">15+</div>
+                  <div class="text-xs text-muted mt-0.5 font-semibold">Service Categories</div>
+                </div>
+                <div class="liquid-glass glass-box reveal-box is-visible rounded-3xl p-4" data-tilt style="transition-delay: 210ms;">
+                  <div class="text-2xl font-black gold-text">UAE</div>
+                  <div class="text-xs text-muted mt-0.5 font-semibold">Deira, Dubai Base</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Visual Card (Official Cover in Floating Clear Fluid Glass Frame) -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div id="heroVisualLayer" class="hero-float w-full max-w-sm parallax-layer">
+                <div class="liquid-glass glass-box reveal-box is-visible relative rounded-[2rem] p-2.5" data-tilt>
+                  <div class="relative rounded-[1.5rem] overflow-hidden shadow-lg">
+                    <img src="assets/cover.jpg" alt="ALF ZAIN Technical Service Cover Profile" class="w-full h-auto object-cover cursor-pointer" id="heroCoverImg" />
+                    <button type="button" id="zoomCoverBtn" class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-xl border border-white text-xs font-bold text-ink shadow-lg hover:scale-105 transition">
+                      <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                      <span>View Cover</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 sm:py-24 border-b border-white/35">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="max-w-3xl reveal-box">
+          <div class="text-xs font-extrabold tracking-[0.22em] text-gold-600 uppercase mb-2">Company Introduction</div>
+          <h2 class="text-3xl sm:text-4xl font-black text-ink tracking-tight">About ALF ZAIN</h2>
+          <p class="text-xs sm:text-sm tracking-[0.18em] text-muted uppercase font-semibold mt-2">Your Vision | Our Expertise | Complete Solutions</p>
+        </div>
+
+        <!-- Wide Banner in Clear Fluid Glass -->
+        <div class="liquid-glass glass-box reveal-box rounded-[2rem] p-2.5 sm:p-3 parallax-banner" data-tilt data-parallax-speed="0.14">
+          <img src="assets/about_banner.jpg" alt="ALF ZAIN Services Overview Banner" class="w-full h-auto rounded-[1.45rem] object-cover shadow-md" />
+        </div>
+
+        <!-- Company Story -->
+        <div class="liquid-glass glass-box reveal-box rounded-[2rem] p-6 sm:p-9 space-y-5" data-tilt>
+          <div class="w-16 h-1.5 rounded-full fluid-pill-gold"></div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-ink">Creative ideas. Precision execution.</h3>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 text-ink/80 leading-relaxed font-medium text-sm sm:text-base">
+            <p>
+              <strong class="text-ink font-extrabold">ALF ZAIN TECHNICAL SERVICE</strong> is a Dubai-based company providing creative advertising, signage, visual branding and technical installation solutions for commercial and retail spaces across the UAE.
+            </p>
+            <p>
+              Our services cover 3D illuminated letters, indoor and outdoor signage, LED screen supply and fixing, large-format printing, window and wall graphics, decorative interior signage and professional installation work.
+            </p>
+            <p>
+              From the first concept to fabrication, fitting and the final presentation, we focus on practical solutions, clear communication and a professional finish that brings our clients' ideas to life.
+            </p>
+          </div>
+        </div>
+
+        <!-- Unique Signature Company Partner Showcase -->
+        <div id="partnerStage" class="partner-stage liquid-glass rounded-[2.4rem] p-6 sm:p-10 lg:p-12 overflow-hidden relative">
+          <div class="flex justify-end mb-4 lg:mb-0 lg:absolute lg:top-6 lg:right-6 z-20">
+            <button type="button" id="replayPartnerBtn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full liquid-glass text-[11px] font-bold text-ink hover:bg-white/50 transition">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-gold-600"></i>
+              <span>Replay Reveal</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <!-- Left Side: Background-Removed Partner Cutout (Invisible to Visible) -->
+            <div class="lg:col-span-5 relative flex items-end justify-center min-h-[340px] sm:min-h-[420px]">
+              <!-- Ambient Fluid Halo behind cutout -->
+              <div class="partner-aura absolute inset-x-6 bottom-6 top-8 rounded-[2.2rem] bg-gradient-to-tr from-purple-300/35 via-amber-200/30 to-emerald-200/30 blur-2xl pointer-events-none"></div>
+              <div class="relative w-full max-w-[340px] sm:max-w-[380px] rounded-[2rem] liquid-glass p-2.5 overflow-hidden flex items-center justify-center shadow-xl">
+                <img
+                  src="assets/owner_profile.jpg"
+                  alt="Company Partner — MD Saiham Rahman"
+                  class="partner-cutout-reveal w-full aspect-[3/4] max-h-[430px] rounded-[1.5rem] object-cover object-top select-none shadow-md"
+                />
+              </div>
+            </div>
+
+            <!-- Right Side: Partner Details Assembling From Different Areas -->
+            <div class="lg:col-span-7 space-y-6">
+              <!-- From Top -->
+              <div class="partner-fly fly-top flex flex-wrap items-center gap-2.5" style="transition-delay: 180ms;">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full fluid-pill-lavender text-xs font-extrabold tracking-[0.18em] uppercase">
+                  <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                  <span>Company Partner</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full liquid-glass text-[11px] font-bold text-muted uppercase tracking-wider">
+                  Dubai, United Arab Emirates
+                </span>
+              </div>
+
+              <!-- From Right & Bottom-Left -->
+              <div class="space-y-1.5">
+                <h3 class="partner-fly fly-right text-3xl sm:text-4xl lg:text-5xl font-black text-ink tracking-tight leading-tight" style="transition-delay: 320ms;">
+                  MD Saiham Rahman
+                </h3>
+                <div class="partner-fly fly-bottom-left text-sm sm:text-base font-bold tracking-[0.2em] gold-text uppercase" style="transition-delay: 460ms;">
+                  MD MOFIJUR RAHMAN
+                </div>
+              </div>
+
+              <!-- Multi-Direction Contact & Location Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <!-- From Top-Right -->
+                <div class="partner-fly fly-top-right sm:col-span-2 liquid-glass glass-box rounded-3xl p-4 flex items-start gap-3.5" data-tilt style="transition-delay: 580ms;">
+                  <div class="p-2.5 rounded-2xl fluid-pill-lavender shrink-0">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="text-[11px] uppercase tracking-wider text-muted font-bold">Headquarters</div>
+                    <div class="text-sm font-semibold text-ink mt-0.5">Al Nakhell, Deira Dubai, Near Mian Jee Restaurant, Dubai - UAE</div>
+                  </div>
+                </div>
+
+                <!-- From Bottom-Right -->
+                <div class="partner-fly fly-bottom-right liquid-glass glass-box rounded-3xl p-4 flex items-center gap-3.5" data-tilt style="transition-delay: 700ms;">
+                  <div class="p-2.5 rounded-2xl fluid-pill-gold shrink-0">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="text-[11px] uppercase tracking-wider text-muted font-bold">Primary &amp; Business</div>
+                    <a href="tel:+971526082580" class="text-sm sm:text-base font-extrabold text-ink hover:text-gold-600 transition mt-0.5 inline-block">+971 5260 82580</a>
+                  </div>
+                </div>
+
+                <!-- From Bottom -->
+                <div class="partner-fly fly-bottom liquid-glass glass-box rounded-3xl p-4 flex items-center gap-3.5" data-tilt style="transition-delay: 820ms;">
+                  <div class="p-2.5 rounded-2xl fluid-pill-mint shrink-0">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="text-[11px] uppercase tracking-wider text-muted font-bold">WhatsApp Business</div>
+                    <a href="https://wa.me/971526082580" target="_blank" rel="noopener noreferrer" class="text-sm sm:text-base text-emerald-900 font-extrabold hover:underline mt-0.5 inline-block">+971 5260 82580</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section (Page 3) -->
+    <section id="services" class="py-16 sm:py-24 border-b border-white/35">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal-box">
+          <div>
+            <div class="text-xs font-extrabold tracking-[0.22em] text-gold-600 uppercase mb-2">Our Expertise</div>
+            <h2 class="text-3xl sm:text-4xl font-black text-ink tracking-tight">What We Do</h2>
+            <p class="text-xs sm:text-sm tracking-[0.18em] text-muted uppercase font-semibold mt-2">Creative / Technical / Visual Solutions</p>
+          </div>
+          <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full fluid-pill-lavender text-sm font-bold transition w-fit">
+            <span>Request a service estimate</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Featured Banner -->
+        <div class="liquid-glass glass-box reveal-box rounded-[2rem] p-2.5 sm:p-3 parallax-banner" data-tilt data-parallax-speed="0.14">
+          <img src="assets/services_banner.jpg" alt="Titan Performance Outdoor Signage Project" class="w-full h-auto rounded-[1.45rem] object-cover shadow-md" />
+        </div>
+
+        <!-- 5 Core Service Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="liquid-glass glass-box reveal-box rounded-[2rem] p-6 flex flex-col justify-between gap-4" data-tilt>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-black gold-text">01</span>
+                <div class="p-2.5 rounded-2xl liquid-glass text-gold-600"><i data-lucide="megaphone" class="w-5 h-5"></i></div>
+              </div>
+              <h3 class="text-lg font-extrabold text-ink uppercase tracking-wide">Advertising &amp; Branding</h3>
+              <p class="text-sm text-ink/75 leading-relaxed font-medium">Campaign graphics, shopfront branding and promotional displays tailored for commercial visibility.</p>
+            </div>
+            <button type="button" data-service-quote="Advertising & Branding" class="service-quote-btn inline-flex items-center gap-1.5 text-xs font-extrabold text-gold-600 hover:text-ink transition w-fit">
+              <span>Inquire about this service</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="liquid-glass glass-box reveal-box rounded-[2rem] p-6 flex flex-col justify-between gap-4" data-tilt style="transition-delay: 80ms;">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-black gold-text">02</span>
+                <div class="p-2.5 rounded-2xl liquid-glass text-gold-600"><i data-lucide="box" class="w-5 h-5"></i></div>
+              </div>
+              <h3 class="text-lg font-extrabold text-ink uppercase tracking-wide">3D Signage</h3>
+              <p class="text-sm text-ink/75 leading-relaxed font-medium">Dimensional letters, illuminated signs, acrylic &amp; stainless steel fabrication, and architectural signage.</p>
+            </div>
+            <button type="button" data-service-quote="3D Signage" class="service-quote-btn inline-flex items-center gap-1.5 text-xs font-extrabold text-gold-600 hover:text-ink transition w-fit">
+              <span>Inquire about this service</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="liquid-glass glass-box reveal-box rounded-[2rem] p-6 flex flex-col justify-between gap-4" data-tilt style="transition-delay: 160ms;">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-black gold-text">03</span>
+                <div class="p-2.5 rounded-2xl liquid-glass text-gold-600"><i data-lucide="monitor" class="w-5 h-5"></i></div>
+              </div>
+              <h3 class="text-lg font-extrabold text-ink uppercase tracking-wide">LED Screen Solutions</h3>
+              <p class="text-sm text-ink/75 leading-relaxed font-medium">Digital display solutions, indoor and outdoor LED screen supply, fixing, and technical integration.</p>
+            </div>
+            <button type="button" data-service-quote="LED Screen Solutions" class="service-quote-btn inline-flex items-center gap-1.5 text-xs font-extrabold text-gold-600 hover:text-ink transition w-fit">
+              <span>Inquire about this service</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="liquid-glass glass-box reveal-box rounded-[2rem] p-6 flex flex-col justify-between gap-4" data-tilt style="transition-delay: 100ms;">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-black gold-text">04</span>
+                <div class="p-2.5 rounded-2xl liquid-glass text-gold-600"><i data-lucide="printer" class="w-5 h-5"></i></div>
+              </div>
+              <h3 class="text-lg font-extrabold text-ink uppercase tracking-wide">Stickers &amp; Printing</h3>
+              <p class="text-sm text-ink/75 leading-relaxed font-medium">Window graphics, wall stickers, vehicle wraps, offset, digital and large-format print finishing.</p>
+            </div>
+            <button type="button" data-service-quote="Stickers & Printing" class="service-quote-btn inline-flex items-center gap-1.5 text-xs font-extrabold text-gold-600 hover:text-ink transition w-fit">
+              <span>Inquire about this service</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="liquid-glass glass-box reveal-box rounded-[2rem] p-6 flex flex-col justify-between gap-4 md:col-span-2 lg:col-span-2" data-tilt style="transition-delay: 180ms;">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-black gold-text">05</span>
+                <div class="p-2.5 rounded-2xl liquid-glass text-gold-600"><i data-lucide="compass" class="w-5 h-5"></i></div>
+              </div>
+              <h3 class="text-lg font-extrabold text-ink uppercase tracking-wide">Interior &amp; Wayfinding</h3>
+              <p class="text-sm text-ink/75 leading-relaxed font-medium">Reception signs, decorative interior branding, exhibition stands, safety signs, and directional wayfinding signage for offices, clinics, hotels, and retail spaces.</p>
+            </div>
+            <button type="button" data-service-quote="Interior & Wayfinding" class="service-quote-btn inline-flex items-center gap-1.5 text-xs font-extrabold text-gold-600 hover:text-ink transition w-fit">
+              <span>Inquire about this service</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Approach Section (Page 4) -->
+    <section id="approach" class="py-16 sm:py-24 border-b border-white/35">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="reveal-box">
+              <div class="text-xs font-extrabold tracking-[0.22em] text-gold-600 uppercase mb-2">Our Approach</div>
+              <h2 class="text-3xl sm:text-4xl font-black text-ink tracking-tight">Built Around Your Vision</h2>
+              <p class="text-xs sm:text-sm tracking-[0.18em] text-muted uppercase font-semibold mt-2">Quality / Service / Experience</p>
+            </div>
+
+            <p class="text-ink/80 leading-relaxed font-medium reveal-box">
+              <strong class="text-ink uppercase tracking-wide font-extrabold">One Vision. Complete Solutions.</strong> We bring together visual design, material selection, signage production, site coordination and installation to support a consistent result for each project.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="liquid-glass glass-box reveal-box rounded-3xl p-5 space-y-2" data-tilt>
+                <div class="flex items-center gap-2 text-gold-600 font-extrabold text-sm">
+                  <i data-lucide="award" class="w-4 h-4"></i>
+                  <span>Professional Service</span>
+                </div>
+                <p class="text-xs text-ink/75 leading-relaxed font-medium">Responsive communication and an organized approach to each project.</p>
+              </div>
+              <div class="liquid-glass glass-box reveal-box rounded-3xl p-5 space-y-2" data-tilt style="transition-delay: 80ms;">
+                <div class="flex items-center gap-2 text-gold-600 font-extrabold text-sm">
+                  <i data-lucide="gem" class="w-4 h-4"></i>
+                  <span>Quality Materials</span>
+                </div>
+                <p class="text-xs text-ink/75 leading-relaxed font-medium">Appropriate materials and finishes selected for the job and environment.</p>
+              </div>
+              <div class="liquid-glass glass-box reveal-box rounded-3xl p-5 space-y-2" data-tilt style="transition-delay: 140ms;">
+                <div class="flex items-center gap-2 text-gold-600 font-extrabold text-sm">
+                  <i data-lucide="users" class="w-4 h-4"></i>
+                  <span>Experienced Team</span>
+                </div>
+                <p class="text-xs text-ink/75 leading-relaxed font-medium">Practical know-how across fabrication, graphics, signage and fixing.</p>
+              </div>
+              <div class="liquid-glass glass-box reveal-box rounded-3xl p-5 space-y-2" data-tilt style="transition-delay: 200ms;">
+                <div class="flex items-center gap-2 text-gold-600 font-extrabold text-sm">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                  <span>Project-Focused Delivery</span>
+                </div>
+                <p class="text-xs text-ink/75 leading-relaxed font-medium">Attention to measurement, presentation, safety and finishing details.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="liquid-glass glass-box reveal-box rounded-[2rem] p-2.5 sm:p-3 parallax-banner" data-tilt data-parallax-speed="0.16">
+              <div class="rounded-[1.45rem] overflow-hidden shadow-md">
+                <img src="assets/approach_banner.jpg" alt="Samak Zam Zam Illuminated Restaurant Signage" class="w-full h-auto object-cover" />
+                <div class="px-5 py-3.5 bg-white/45 border-t border-white/60 flex items-center justify-between text-xs backdrop-blur-md">
+                  <span class="font-bold text-ink">Featured Night Illumination — Samak Zam Zam Restaurant</span>
+                  <span class="text-gold-600 font-bold">Dubai, UAE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Projects Gallery (18 Projects, Pages 23-40) -->
+    <section id="projects" class="py-16 sm:py-24 border-b border-white/35">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal-box">
+          <div class="max-w-2xl">
+            <div class="text-xs font-extrabold tracking-[0.22em] text-gold-600 uppercase mb-2">Our Work</div>
+            <h2 class="text-3xl sm:text-4xl font-black text-ink tracking-tight">Recent Projects</h2>
+            <p class="text-sm sm:text-base text-ink/75 font-medium mt-2">
+              An expanded selection of signage, LED screen, facade and interior branding installations across Dubai. Click any project to inspect it full-screen.
+            </p>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full lg:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none z-10"></i>
+            <input id="projectSearch" type="text" placeholder="Search projects (e.g. Titan, LED)..." class="glass-input w-full pl-11 pr-4 py-2.5 rounded-full text-sm placeholder-muted/70 transition" />
+          </div>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-3 reveal-box">
+          <div id="projectFilters" class="flex flex-wrap gap-2.5">
+            <button type="button" data-filter="all" class="proj-filter-btn tab-active px-4 py-2 rounded-full text-xs sm:text-sm liquid-glass transition">All Projects</button>
+            <button type="button" data-filter="Outdoor & Facade" class="proj-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm liquid-glass text-ink font-semibold hover:bg-white/40 transition">Outdoor &amp; Facade</button>
+            <button type="button" data-filter="3D & Illuminated" class="proj-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm liquid-glass text-ink font-semibold hover:bg-white/40 transition">3D &amp; Illuminated</button>
+            <button type="button" data-filter="LED & Digital" class="proj-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm liquid-glass text-ink font-semibold hover:bg-white/40 transition">LED &amp; Digital</button>
+            <button type="button" data-filter="Interior & Reception" class="proj-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm liquid-glass text-ink font-semibold hover:bg-white/40 transition">Interior &amp; Reception</button>
+          </div>
+          <div id="projectCount" class="text-xs font-bold text-ink px-4 py-1.5 rounded-full liquid-glass">Showing 28 of 28 projects</div>
+        </div>
+
+        <!-- Dynamic Projects Grid -->
+        <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Original Portfolio Archive (Pages 6-20) -->
+    <section id="archive" class="py-16 sm:py-24 border-b border-white/35">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="max-w-3xl reveal-box">
+          <div class="text-xs font-extrabold tracking-[0.22em] text-gold-600 uppercase mb-2">Archive • Original Company Profile</div>
+          <h2 class="text-3xl sm:text-4xl font-black text-ink tracking-tight">Service &amp; Portfolio Collection</h2>
+          <p class="text-sm sm:text-base text-ink/75 font-medium mt-2">
+            Browse our full catalog of signage manufacturing, printing, exhibition stands, billboards, vehicle wraps, and wayfinding solutions from the original profile.
+          </p>
+        </div>
+
+        <!-- Archive Category Tabs -->
+        <div id="archiveTabs" class="flex flex-wrap gap-2.5 reveal-box">
+          <button type="button" data-archive="all" class="archive-tab-btn tab-active px-4 py-2 rounded-full text-xs sm:text-sm liquid-glass transition">All Categories (15)</button>
+          <button type="button" data-archive="Signage" class="archive-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm liquid-glass text-ink font-semibold hover:bg-white/40 transition">3D &amp; Signage</button>
+          <button type="button" data-archive="Printing" class="archive-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm liquid-glass text-ink font-semibold hover:bg-white/40 transition">Printing</button>
+          <button type="button" data-archive="Branding & Media" class="archive-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm liquid-glass text-ink font-semibold hover:bg-white/40 transition">Branding &amp; Media</button>
+          <button type="button" data-archive="Interiors & Safety" class="archive-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm liquid-glass text-ink font-semibold hover:bg-white/40 transition">Interiors &amp; Safety</button>
+        </div>
+
+        <!-- Dynamic Archive Grid -->
+        <div id="archiveGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Our Clients Section (Page 21) -->
+    <section id="clients" class="py-16 sm:py-24 border-b border-white/35">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="text-center max-w-2xl mx-auto reveal-box">
+          <div class="text-xs font-extrabold tracking-[0.22em] text-gold-600 uppercase mb-2">Trusted Across the UAE</div>
+          <h2 class="text-3xl sm:text-4xl font-black text-ink tracking-tight">Our Clients</h2>
+          <p class="text-sm sm:text-base text-ink/75 font-medium mt-2">
+            Proud to partner with leading corporate groups, logistics providers, hospitality venues, and retail brands across Dubai and the UAE.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6">
+            <div class="liquid-glass glass-box reveal-box rounded-[2rem] p-3" data-tilt>
+              <div class="rounded-[1.45rem] overflow-hidden bg-white/90 p-2 shadow-sm">
+                <img src="assets/archive_21.jpg" alt="ALF ZAIN Clients Logo Board" class="w-full h-auto rounded-xl object-contain" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-2 gap-3.5">
+            <div class="liquid-glass glass-box reveal-box rounded-full px-5 py-3.5 text-sm font-bold text-ink flex items-center gap-2.5" data-tilt>
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0 shadow-sm"></span><span>Palace Group</span>
+            </div>
+            <div class="liquid-glass glass-box reveal-box rounded-full px-5 py-3.5 text-sm font-bold text-ink flex items-center gap-2.5" data-tilt style="transition-delay: 50ms;">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 shadow-sm"></span><span>Mitsubishi Electric</span>
+            </div>
+            <div class="liquid-glass glass-box reveal-box rounded-full px-5 py-3.5 text-sm font-bold text-ink flex items-center gap-2.5" data-tilt style="transition-delay: 100ms;">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0 shadow-sm"></span><span>123 Cargo &amp; Courier</span>
+            </div>
+            <div class="liquid-glass glass-box reveal-box rounded-full px-5 py-3.5 text-sm font-bold text-ink flex items-center gap-2.5" data-tilt style="transition-delay: 150ms;">
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0 shadow-sm"></span><span>Shahad Al Emarat</span>
+            </div>
+            <div class="liquid-glass glass-box reveal-box rounded-full px-5 py-3.5 text-sm font-bold text-ink flex items-center gap-2.5" data-tilt style="transition-delay: 200ms;">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 shadow-sm"></span><span>Parkway Int'l Contracting</span>
+            </div>
+            <div class="liquid-glass glass-box reveal-box rounded-full px-5 py-3.5 text-sm font-bold text-ink flex items-center gap-2.5" data-tilt style="transition-delay: 250ms;">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0 shadow-sm"></span><span>Metro Cargo &amp; Courier</span>
+            </div>
+            <div class="liquid-glass glass-box reveal-box rounded-full px-5 py-3.5 text-sm font-bold text-ink flex items-center gap-2.5" data-tilt style="transition-delay: 300ms;">
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0 shadow-sm"></span><span>Time Express Cargo LLC</span>
+            </div>
+            <div class="liquid-glass glass-box reveal-box rounded-full px-5 py-3.5 text-sm font-bold text-ink flex items-center gap-2.5" data-tilt style="transition-delay: 350ms;">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 shadow-sm"></span><span>60 Minutes Laundry</span>
+            </div>
+            <div class="liquid-glass glass-box reveal-box rounded-full px-5 py-3.5 text-sm font-bold text-ink flex items-center gap-2.5" data-tilt style="transition-delay: 400ms;">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0 shadow-sm"></span><span>Best Express Cargo LLC</span>
+            </div>
+            <div class="liquid-glass glass-box reveal-box rounded-full px-5 py-3.5 text-sm font-bold text-ink flex items-center gap-2.5" data-tilt style="transition-delay: 450ms;">
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0 shadow-sm"></span><span>HR Group</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Instant Quote Section (Page 41) -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <!-- Closing Banner -->
+        <div class="liquid-glass glass-box reveal-box rounded-[2rem] p-2.5 sm:p-3 max-w-4xl mx-auto parallax-banner" data-tilt data-parallax-speed="0.12">
+          <img src="assets/closing_banner.jpg" alt="ALF ZAIN Dubai Signage Banner" class="w-full h-auto rounded-[1.45rem] object-cover shadow-md" />
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Contact Information -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="reveal-box">
+              <div class="text-xs font-extrabold tracking-[0.22em] text-gold-600 uppercase mb-2">Thank You</div>
+              <h2 class="text-3xl sm:text-4xl font-black text-ink tracking-tight">Let's Build Your Next Project</h2>
+              <p class="text-sm sm:text-base text-ink/80 mt-3 leading-relaxed font-medium">
+                From creative concept and fabrication to professional installation, ALF ZAIN delivers signage, LED display, branding and interior solutions with a strong focus on finish, visibility and client satisfaction.
+              </p>
+            </div>
+
+            <div class="space-y-3.5">
+              <!-- Primary Business Number -->
+              <div class="liquid-glass glass-box reveal-box rounded-3xl p-4 flex items-center justify-between gap-3" data-tilt>
+                <div class="flex items-center gap-3">
+                  <div class="p-2.5 rounded-2xl fluid-pill-gold"><i data-lucide="phone-call" class="w-5 h-5"></i></div>
+                  <div>
+                    <div class="text-[11px] uppercase tracking-wider text-muted font-bold">Primary &amp; Business Number</div>
+                    <a href="tel:+971526082580" class="text-base font-extrabold text-ink hover:text-gold-600 transition">+971 5260 82580</a>
+                  </div>
+                </div>
+                <button type="button" data-copy="+971526082580" class="copy-btn p-2.5 rounded-full liquid-glass text-ink hover:text-gold-600 transition" title="Copy Business Number">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- WhatsApp Business -->
+              <div class="liquid-glass glass-box reveal-box rounded-3xl p-4 flex items-center justify-between gap-3" data-tilt style="transition-delay: 70ms;">
+                <div class="flex items-center gap-3">
+                  <div class="p-2.5 rounded-2xl fluid-pill-mint"><i data-lucide="message-circle" class="w-5 h-5"></i></div>
+                  <div>
+                    <div class="text-[11px] uppercase tracking-wider text-muted font-bold">WhatsApp Business</div>
+                    <a href="https://wa.me/971526082580" target="_blank" rel="noopener noreferrer" class="text-base font-extrabold text-emerald-900 hover:underline">+971 5260 82580</a>
+                  </div>
+                </div>
+                <button type="button" data-copy="+971526082580" class="copy-btn p-2.5 rounded-full liquid-glass text-ink hover:text-emerald-800 transition" title="Copy WhatsApp Number">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Address -->
+              <div class="liquid-glass glass-box reveal-box rounded-3xl p-4 flex items-start justify-between gap-3" data-tilt style="transition-delay: 210ms;">
+                <div class="flex items-start gap-3">
+                  <div class="p-2.5 rounded-2xl fluid-pill-lavender shrink-0"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+                  <div>
+                    <div class="text-[11px] uppercase tracking-wider text-muted font-bold">Address</div>
+                    <div class="text-sm font-semibold text-ink mt-0.5">Al Nakhell, Deira Dubai, Near Mian Jee Restaurant, Dubai - UAE</div>
+                  </div>
+                </div>
+                <button type="button" data-copy="Al Nakhell, Deira Dubai, Near Mian Jee Restaurant, Dubai - UAE" class="copy-btn p-2.5 rounded-full liquid-glass text-ink hover:text-gold-600 transition shrink-0" title="Copy Address">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Partner -->
+              <div class="liquid-glass glass-box reveal-box rounded-3xl p-4 flex items-center gap-4" data-tilt style="transition-delay: 280ms;">
+                <div class="w-14 h-14 rounded-2xl liquid-glass overflow-hidden shrink-0 flex items-end justify-center pt-1">
+                  <img src="assets/owner_profile.jpg" alt="Company Partner" class="w-full h-full object-cover object-top rounded-full" />
+                </div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-gold-600 font-extrabold">Company Partner</div>
+                  <div class="text-lg font-black text-ink mt-0.5">MD Saiham Rahman</div>
+                  <div class="text-xs tracking-wider text-muted font-semibold uppercase">MD MOFIJUR RAHMAN</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Quote Request Form -->
+          <div class="lg:col-span-7 liquid-glass glass-box reveal-box rounded-[2rem] p-6 sm:p-8" data-tilt style="transition-delay: 100ms;">
+            <div class="mb-6">
+              <h3 class="text-xl sm:text-2xl font-black text-ink">Request a Free Project Quote</h3>
+              <p class="text-sm text-muted font-medium mt-1">Fill in your project details to generate an instant WhatsApp inquiry or copyable brief.</p>
+            </div>
+
+            <form id="quoteForm" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="qName" class="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">Your Name *</label>
+                  <input id="qName" type="text" required placeholder="e.g. Ahmed Al Mansoor" class="glass-input w-full px-4 py-3 rounded-2xl text-sm placeholder-muted/65 transition" />
+                </div>
+                <div>
+                  <label for="qPhone" class="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">Phone / WhatsApp *</label>
+                  <input id="qPhone" type="tel" required placeholder="+971 52 XXX XXXX" class="glass-input w-full px-4 py-3 rounded-2xl text-sm placeholder-muted/65 transition" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="qService" class="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">Service Needed</label>
+                  <select id="qService" class="glass-input w-full px-4 py-3 rounded-2xl text-sm font-medium transition">
+                    <option value="3D Signage">3D Signage &amp; Illuminated Letters</option>
+                    <option value="LED Screen Solutions">LED Screen Supply &amp; Fixing</option>
+                    <option value="Advertising & Branding">Advertising &amp; Shopfront Branding</option>
+                    <option value="Stickers & Printing">Stickers, Vinyl &amp; Large Format Printing</option>
+                    <option value="Interior & Wayfinding">Interior Branding &amp; Wayfinding</option>
+                    <option value="Exhibition Stands & Billboards">Exhibition Stands &amp; Billboards</option>
+                    <option value="Vehicle Graphics">Vehicle Graphics &amp; Fleet Wraps</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="qLocation" class="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">Project Location</label>
+                  <input id="qLocation" type="text" placeholder="e.g. Deira, Business Bay, Sharjah" class="glass-input w-full px-4 py-3 rounded-2xl text-sm placeholder-muted/65 transition" />
+                </div>
+              </div>
+
+              <div>
+                <label for="qDetails" class="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">Project Details *</label>
+                <textarea id="qDetails" rows="4" required placeholder="Share approximate dimensions, indoor/outdoor placement, or timeline..." class="glass-input w-full px-4 py-3 rounded-2xl text-sm placeholder-muted/65 transition resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 px-6 rounded-full fluid-pill-lavender font-extrabold text-sm transition flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Prepare Instant Quote Inquiry</span>
+              </button>
+            </form>
+
+            <!-- Generated Inquiry Preview -->
+            <div id="quoteResult" class="hidden mt-6 p-5 rounded-3xl liquid-glass space-y-4">
+              <div class="flex items-center gap-2 text-emerald-900 font-extrabold text-sm">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                <span>Your inquiry is ready to send!</span>
+              </div>
+              <pre id="quoteMessagePreview" class="text-xs text-ink whitespace-pre-wrap font-sans bg-white/45 p-3.5 rounded-2xl border border-white/70 font-medium"></pre>
+              <div class="flex flex-wrap gap-3">
+                <a id="quoteWhatsappLink" href="https://wa.me/971526082580" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full fluid-pill-mint text-xs sm:text-sm font-bold transition">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Send on WhatsApp</span>
+                </a>
+                <button type="button" id="copyQuoteBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full liquid-glass text-ink text-xs sm:text-sm font-bold hover:bg-white/45 transition">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                  <span>Copy Inquiry Text</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-nav border-t border-white/50 py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted font-medium">
+        <div class="flex items-center gap-3">
+          <img src="assets/logo.jpg" alt="ALF ZAIN" class="w-8 h-8 rounded-lg object-cover border border-white/80 shadow-sm" />
+          <div>
+            <div class="font-extrabold text-ink tracking-wider">ALF ZAIN TECHNICAL SERVICE</div>
+            <div class="text-gold-600 font-semibold">Your Vision | Our Expertise | Complete Solutions</div>
+          </div>
+        </div>
+        <div class="text-center sm:text-right">
+          <div class="text-ink font-semibold">Al Nakhell, Deira Dubai, UAE • +971 5260 82580</div>
+          <div class="mt-1 text-muted">&copy; 2026 ALF ZAIN Technical Service. All rights reserved.</div>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /Foreground Wrapper -->
+
+  <!-- Fullscreen Clear Fluid Glass Lightbox Modal -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-[#2C2424]/75 backdrop-blur-2xl flex flex-col items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-5xl flex items-center justify-between mb-3 bg-white/80 backdrop-blur-2xl border border-white rounded-3xl px-5 py-3 shadow-xl">
+      <div class="min-w-0 pr-4">
+        <span id="lbCategory" class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-gold-600"></span>
+        <h3 id="lbTitle" class="text-lg sm:text-xl font-black text-ink truncate"></h3>
+        <p id="lbDesc" class="text-xs sm:text-sm text-muted truncate font-medium"></p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="lbWhatsappBtn" href="https://wa.me/971526082580" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full fluid-pill-mint text-xs font-extrabold transition">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          <span>Get Quote</span>
+        </a>
+        <span id="lbCounter" class="text-xs font-bold text-muted mx-1 hidden sm:inline"></span>
+        <button id="lbClose" type="button" aria-label="Close Lightbox" class="p-2.5 rounded-full bg-ink/10 hover:bg-ink/20 text-ink transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="relative w-full max-w-5xl flex-1 flex items-center justify-center min-h-0">
+      <button id="lbPrev" type="button" aria-label="Previous Image" class="absolute left-2 sm:left-4 z-10 p-3 rounded-full bg-white/80 backdrop-blur-xl border border-white text-ink hover:scale-110 shadow-xl transition">
+        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+      </button>
+
+      <img id="lbImage" src="" alt="Project Preview" class="max-h-[75vh] max-w-full w-auto h-auto rounded-3xl border-2 border-white/75 shadow-2xl object-contain" />
+
+      <button id="lbNext" type="button" aria-label="Next Image" class="absolute right-2 sm:right-4 z-10 p-3 rounded-full bg-white/80 backdrop-blur-xl border border-white text-ink hover:scale-110 shadow-xl transition">
+        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Background Video Controls (Bottom Left) -->
+  <div class="fixed bottom-5 left-5 z-30 flex items-center gap-2">
+    <button id="bgPlayToggle" type="button" aria-label="Pause or Play Background Video" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full liquid-glass text-ink text-xs font-bold hover:scale-105 transition">
+      <i data-lucide="pause" class="w-3.5 h-3.5"></i>
+      <span id="bgPlayLabel">Playing</span>
+    </button>
+    <button id="bgMuteToggle" type="button" aria-label="Mute or Unmute Background Video" class="p-2 rounded-full liquid-glass text-ink hover:scale-105 transition" title="Toggle Video Sound">
+      <i data-lucide="volume-x" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <!-- Floating Quick Actions -->
+  <div class="fixed bottom-5 right-5 z-30 flex flex-col gap-2.5">
+    <button id="scrollTopBtn" type="button" aria-label="Scroll to top" class="hidden p-3 rounded-full liquid-glass text-ink hover:scale-110 transition">
+      <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+    <a href="https://wa.me/971526082580" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="p-3.5 rounded-full fluid-pill-mint hover:scale-110 transition flex items-center justify-center">
+      <i data-lucide="message-circle" class="w-5 h-5"></i>
+    </a>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-white/85 backdrop-blur-2xl border border-white text-ink text-xs sm:text-sm font-bold shadow-2xl"></div>
+
+  <script>
+    const RECENT_PROJECTS = [
+      { id: 'd01', title: 'GO RENT', desc: '3D white dimensional acrylic logo & lettering on matte black aluminum fascia', details: 'Fabrication: CNC-cut 3D white acrylic letters with matte black ACP fascia backing • Finish: Clean high-contrast commercial signage • Location: Dubai, UAE', category: '3D & Illuminated', isNew: true, img: 'assets/drive_gorent.jpg' },
+      { id: 'd02', title: 'HEALTHY FAMILY PHARMACY', desc: 'Illuminated bilingual storefront signage & full-height window graphics', details: 'Scope: Bilingual English/Arabic backlit LED fascia sign (صيدلية العائلة الصحية) + promotional perforated glass vinyl graphics • Full site installation in Dubai', category: 'Outdoor & Facade', isNew: true, img: 'assets/drive_pharmacy.jpg' },
+      { id: 'd03', title: 'DIP STAR GYM L.L.C.', desc: 'Large backlit LED storefront channel letters & fitness emblem signage', details: 'Scope: High-brightness white LED illuminated 3D channel letters with custom gym icons on dark weatherproof signboard • Night-visibility retail facade', category: '3D & Illuminated', isNew: true, img: 'assets/drive_dipstar.jpg' },
+      { id: 'd04', title: 'FIORYA CAFE KIOSK', desc: 'Mall cafe kiosk bilingual illuminated signage & counter wrap graphics', details: 'Scope: Bilingual FIORYA / فلوريا backlit header signage with custom wood-grain laminated counter branding and menu decals • Indoor retail mall installation', category: 'Interior & Reception', isNew: true, img: 'assets/drive_fiorya.jpg' },
+      { id: 'd05', title: 'DIAMOND GATE INTERNATIONAL', desc: 'Commercial warehouse illuminated lightbox fascia sign (Al Quoz)', details: 'Client: Diamond Gate International Goods Wholesalers L.L.C • Scope: High-visibility yellow/black outdoor illuminated lightbox fascia • Al Quoz Industrial 1, Dubai', category: 'Outdoor & Facade', isNew: true, img: 'assets/drive_diamondgate.jpg' },
+      { id: 'd06', title: 'SAMANA DEVELOPERS FACADE', desc: 'Large bilingual illuminated exterior corporate storefront signage', details: 'Client: Samana Developers (سمانا للتطوير العقاري) • Scope: Oversized illuminated 3D front-lit corporate facade signage with full scaffolding installation', category: 'Outdoor & Facade', isNew: true, img: 'assets/drive_samanafacade.jpg' },
+      { id: 'd07', title: 'SAMANA GREEN WALL LOUNGE', desc: 'Backlit 3D corporate logo mounted on decorative botanical green wall', details: 'Scope: Custom halo-lit white 3D acrylic SAMANA letters precision-mounted over artificial greenery wall in executive hospitality lounge', category: 'Interior & Reception', isNew: true, img: 'assets/drive_samanalounge.jpg' },
+      { id: 'd08', title: 'ARENA & EVENT STAGE BRANDING', desc: 'Custom-printed event stage podium wraps & large-venue LED screen setup', details: 'Scope: Multi-unit geometric patterned stage skirting wraps and indoor arena event branding coordinated with overhead digital LED display', category: 'LED & Digital', isNew: true, img: 'assets/drive_stage.jpg' },
+      { id: 'd09', title: 'CHARM — 3D GOLD WALL LOGO', desc: 'Brushed gold 3D stainless steel logo on fluted metallic feature wall', details: 'Client: Charm (Elevate Beauty Standards) • Scope: Mirror-gold stainless steel 3D emblem and dimensional lettering mounted on ribbed architectural cladding', category: '3D & Illuminated', isNew: true, img: 'assets/drive_charmgold.jpg' },
+      { id: 'd10', title: 'OUTDOOR CAFE KIOSK BRANDING', desc: 'Custom turquoise kiosk cladding, die-cut emblem & promotional graphics', details: 'Scope: Full exterior weatherproof vinyl & panel wrap, dimensional front emblem, and promotional standee graphics for outdoor beverage kiosk', category: 'Outdoor & Facade', isNew: true, img: 'assets/drive_kiosk.jpg' },
+      { id: 'p23', title: 'AL ADEED / AMER', desc: 'Exterior storefront and glass graphics', category: 'Outdoor & Facade', img: 'assets/project_23.jpg' },
+      { id: 'p24', title: 'G & G COMPOSITES', desc: '3D outdoor lettering', category: '3D & Illuminated', img: 'assets/project_24.jpg' },
+      { id: 'p25', title: 'SAMAK ZAM ZAM', desc: 'Illuminated restaurant signage', category: '3D & Illuminated', img: 'assets/project_25.jpg' },
+      { id: 'p26', title: 'FITOX GYM', desc: 'Facade signage and digital display', category: 'LED & Digital', img: 'assets/project_26.jpg' },
+      { id: 'p27', title: 'FITOX GYM INTERIOR', desc: 'LED screen and illuminated signage', category: 'LED & Digital', img: 'assets/project_27.jpg' },
+      { id: 'p28', title: 'INTERIOR WALL LETTERING', desc: 'Custom dimensional lettering', category: 'Interior & Reception', img: 'assets/project_28.jpg' },
+      { id: 'p29', title: 'LEGEND HOLDING GROUP', desc: 'Reception branding and 3D logo', category: 'Interior & Reception', img: 'assets/project_29.jpg' },
+      { id: 'p30', title: 'PROJECT 11', desc: 'Dimensional corporate lettering', category: 'Interior & Reception', img: 'assets/project_30.jpg' },
+      { id: 'p31', title: 'TRENDY OUTFIT', desc: 'Decorative illuminated reception sign', category: 'Interior & Reception', img: 'assets/project_31.jpg' },
+      { id: 'p32', title: 'TITAN PERFORMANCE', desc: 'Outdoor signage and display panels', category: 'Outdoor & Facade', img: 'assets/project_32.jpg' },
+      { id: 'p33', title: 'SAMANA', desc: 'Illuminated interior reception signage', category: 'Interior & Reception', img: 'assets/project_33.jpg' },
+      { id: 'p34', title: 'ORNAMENT WOMEN SALON', desc: 'Gold and pink dimensional letters', category: 'Interior & Reception', img: 'assets/project_34.jpg' },
+      { id: 'p35', title: 'MAMZAR CENTRE', desc: 'Large building facade signage', category: 'Outdoor & Facade', img: 'assets/project_35.jpg' },
+      { id: 'p36', title: 'HOME STAR FABRICATION', desc: 'Outdoor signage installation in progress', category: 'Outdoor & Facade', img: 'assets/project_36.jpg' },
+      { id: 'p37', title: 'ILLUMINATED SPORTS SILHOUETTE', desc: 'Backlit wall-mounted graphic sign', category: '3D & Illuminated', img: 'assets/project_37.jpg' },
+      { id: 'p38', title: 'CHARM', desc: 'Illuminated beauty store signage', category: '3D & Illuminated', img: 'assets/project_38.jpg' },
+      { id: 'p39', title: 'LAMBORGHINI WINES', desc: 'Retail fascia and interior signage', category: 'Outdoor & Facade', img: 'assets/project_39.jpg' },
+      { id: 'p40', title: 'GARDENIA', desc: 'Illuminated storefront lettering', category: '3D & Illuminated', img: 'assets/project_40.jpg' }
+    ];
+
+    const ARCHIVE_ITEMS = [
+      { id: 'a06', title: '3D Signage Manufacturing', desc: 'Solid acrylic, molded, stainless steel & channel letters', category: 'Signage', img: 'assets/archive_06.jpg' },
+      { id: 'a10', title: 'Internal & External Signage', desc: 'Embedded LED, non-illuminated, neon & channel signs', category: 'Signage', img: 'assets/archive_10.jpg' },
+      { id: 'a11', title: 'Outdoor 3D Signage', desc: 'Commercial building & restaurant exterior 3D signs', category: 'Signage', img: 'assets/archive_11.jpg' },
+      { id: 'a12', title: 'Indoor 3D Signage', desc: 'Office reception logos, clinics & interior lettering', category: 'Signage', img: 'assets/archive_12.jpg' },
+      { id: 'a07', title: 'Offset Printing', desc: 'Corporate stationery, brochures, pens, mugs & packaging', category: 'Printing', img: 'assets/archive_07.jpg' },
+      { id: 'a08', title: 'Digital Printing', desc: 'Glass frosting, office branding, wall murals & vinyl', category: 'Printing', img: 'assets/archive_08.jpg' },
+      { id: 'a09', title: 'Large Format Printing', desc: 'Roll-up banners, pop-up displays, flags & promotional stands', category: 'Printing', img: 'assets/archive_09.jpg' },
+      { id: 'a13', title: 'Branding Gallery', desc: 'Mall branding, elevator wraps, flags & escalator graphics', category: 'Branding & Media', img: 'assets/archive_13.jpg' },
+      { id: 'a14', title: 'Exhibition Stands', desc: 'Custom trade show booths, kiosks & modular displays', category: 'Branding & Media', img: 'assets/archive_14.jpg' },
+      { id: 'a16', title: 'Billboards', desc: 'Highway hoardings, bridge banners & outdoor media', category: 'Branding & Media', img: 'assets/archive_16.jpg' },
+      { id: 'a17', title: 'Vehicle Graphics', desc: 'Full & partial fleet wraps for buses, vans & commercial trucks', category: 'Branding & Media', img: 'assets/archive_17.jpg' },
+      { id: 'a18', title: 'Graphic Design Studio', desc: 'Creative artwork, product visuals & campaign design', category: 'Branding & Media', img: 'assets/archive_18.jpg' },
+      { id: 'a15', title: 'Interior Decoration', desc: 'Commercial kiosks, luxury fit-outs & decorative ceilings', category: 'Interiors & Safety', img: 'assets/archive_15.jpg' },
+      { id: 'a19', title: 'Safety & Wayfinding', desc: 'Workplace safety notices, interior & outdoor directional signs', category: 'Interiors & Safety', img: 'assets/archive_19.jpg' },
+      { id: 'a20', title: 'Directional Signs', desc: 'Prohibition, mandatory, warning & building directory systems', category: 'Interiors & Safety', img: 'assets/archive_20.jpg' }
+    ];
+
+    let activeProjectFilter = 'all';
+    let projectSearchQuery = '';
+    let activeArchiveTab = 'all';
+    let currentLightboxList = [];
+    let currentLightboxIndex = 0;
+    let revealObserver = null;
+
+
+    /* Cinematic Multi-Layer Parallax Scroll Engine (Lerp-Smoothed) */
+    function initParallaxEngine() {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const progressBar = document.getElementById('scrollProgressBar');
+      const heroCopy = document.getElementById('heroCopyLayer');
+      const heroVisual = document.getElementById('heroVisualLayer');
+      const beam1 = document.querySelector('.sun-beam-1');
+      const shadow1 = document.querySelector('.sun-shadow-1');
+      const orbLav = document.querySelector('.caustic-lavender');
+      const orbMint = document.querySelector('.caustic-mint');
+      const sections = ['home', 'about', 'services', 'approach', 'projects', 'archive', 'clients', 'contact']
+        .map(id => document.getElementById(id)).filter(Boolean);
+      const railDots = Array.from(document.querySelectorAll('.rail-dot'));
+
+      let targetY = window.scrollY;
+      let smoothY = window.scrollY;
+      let rafId = null;
+
+      function updateParallax() {
+        smoothY += (targetY - smoothY) * 0.11;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (smoothY / maxScroll) * 100));
+        if (progressBar) progressBar.style.width = `${pct.toFixed(2)}%`;
+
+        // Update active section on right-side rail
+        const mid = smoothY + window.innerHeight * 0.35;
+        let activeId = 'home';
+        for (const sec of sections) {
+          if (sec.offsetTop <= mid) activeId = sec.id;
+        }
+        railDots.forEach(dot => {
+          dot.classList.toggle('active', dot.dataset.rail === activeId);
+        });
+
+        if (!reduced) {
+          const vh = window.innerHeight || 800;
+
+          // 1. Hero multi-layer depth separation (like the Figma parallax video)
+          const heroProgress = Math.min(1.2, Math.max(0, smoothY / (vh * 0.85)));
+          if (heroCopy) {
+            const copyY = heroProgress * -58;
+            const copyScale = 1 - heroProgress * 0.055;
+            const copyOpacity = Math.max(0.18, 1 - heroProgress * 0.85);
+            heroCopy.style.transform = `translate3d(0, ${copyY.toFixed(1)}px, 0) scale(${copyScale.toFixed(4)})`;
+            heroCopy.style.opacity = copyOpacity.toFixed(3);
+          }
+          if (heroVisual) {
+            // Cover card floats upward slower with cinematic tilt-to-upright motion
+            const visY = heroProgress * 46;
+            const visRot = (heroProgress * -5.5);
+            const visScale = 1 + Math.sin(Math.min(1, heroProgress) * Math.PI) * 0.045;
+            heroVisual.style.transform = `translate3d(0, ${visY.toFixed(1)}px, 0) rotate(${visRot.toFixed(2)}deg) scale(${visScale.toFixed(4)})`;
+          }
+
+          // 2. Deep ambient sunlit beams & caustic orbs shift at slow background speed
+          if (beam1) beam1.style.transform = `rotate(-18deg) translate3d(${(smoothY * 0.04).toFixed(1)}px, ${(smoothY * -0.09).toFixed(1)}px, 0)`;
+          if (shadow1) shadow1.style.transform = `rotate(-16deg) translate3d(${(smoothY * -0.05).toFixed(1)}px, ${(smoothY * -0.07).toFixed(1)}px, 0)`;
+          if (orbLav) orbLav.style.transform = `translate3d(${(smoothY * 0.03).toFixed(1)}px, ${(smoothY * -0.14).toFixed(1)}px, 0)`;
+          if (orbMint) orbMint.style.transform = `translate3d(${(smoothY * -0.04).toFixed(1)}px, ${(smoothY * 0.11).toFixed(1)}px, 0)`;
+
+          // 3. Scroll-scrubbed vertical depth parallax on section banners & staggered gallery columns
+          document.querySelectorAll('.parallax-banner').forEach(el => {
+            if (el.matches(':hover')) return;
+            const rect = el.getBoundingClientRect();
+            const centerOffset = (rect.top + rect.height * 0.5) - vh * 0.5;
+            const norm = Math.max(-1, Math.min(1, centerOffset / vh));
+            const speed = parseFloat(el.dataset.parallaxSpeed || '0.14');
+            const y = norm * 65 * speed * 4;
+            const sc = 1 - Math.abs(norm) * 0.035;
+            el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+          });
+
+          // 4. Staggered column parallax on visible project & archive cards (desktop)
+          if (window.innerWidth >= 1024) {
+            document.querySelectorAll('#projectsGrid .project-card.is-visible, #archiveGrid .archive-card.is-visible').forEach((card, idx) => {
+              if (card.matches(':hover')) return;
+              const rect = card.getBoundingClientRect();
+              if (rect.bottom < -120 || rect.top > vh + 120) return;
+              const col = idx % 3;
+              const colFactor = col === 1 ? -18 : (col === 2 ? 12 : 6);
+              const norm = ((rect.top + rect.height * 0.5) - vh * 0.5) / vh;
+              const dy = norm * colFactor;
+              card.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
+            });
+          }
+        }
+
+        if (Math.abs(targetY - smoothY) > 0.35) {
+          rafId = requestAnimationFrame(updateParallax);
+        } else {
+          rafId = null;
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        targetY = window.scrollY;
+        if (!rafId) rafId = requestAnimationFrame(updateParallax);
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        targetY = window.scrollY;
+        if (!rafId) rafId = requestAnimationFrame(updateParallax);
+      }, { passive: true });
+
+      updateParallax();
+    }
+
+    function initScrollReveal() {
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal-box').forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      if (!revealObserver) {
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      }
+      document.querySelectorAll('.reveal-box:not(.is-visible)').forEach(el => {
+        revealObserver.observe(el);
+      });
+    }
+
+    function bindGlassMotion(root = document) {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.querySelectorAll('.glass-box').forEach(box => {
+        if (box.dataset.glassBound) return;
+        box.dataset.glassBound = '1';
+
+        box.addEventListener('pointermove', e => {
+          const rect = box.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          box.style.setProperty('--mx', `${x}px`);
+          box.style.setProperty('--my', `${y}px`);
+
+          if (!reduced && box.hasAttribute('data-tilt') && e.pointerType === 'mouse') {
+            const rx = ((y / rect.height) - 0.5) * -6.5;
+            const ry = ((x / rect.width) - 0.5) * 6.5;
+            box.style.transform = `perspective(950px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-5px)`;
+          }
+        });
+
+        box.addEventListener('pointerleave', () => {
+          if (box.hasAttribute('data-tilt')) {
+            box.style.transform = '';
+          }
+        });
+      });
+    }
+
+    const WA_ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>';
+
+    function buildProjectWhatsAppUrl(title, category) {
+      const msg = `Hello ALF ZAIN Technical Service, I would like to get a quote for "${title}" (${category || 'Signage & Branding'}).`;
+      return `https://wa.me/971526082580?text=${encodeURIComponent(msg)}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied: ' + text)).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied to clipboard');
+      } catch (e) {
+        showToast('Unable to copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const countEl = document.getElementById('projectCount');
+      const q = projectSearchQuery.trim().toLowerCase();
+
+      const filtered = RECENT_PROJECTS.filter(p => {
+        const matchCat = activeProjectFilter === 'all' || p.category === activeProjectFilter;
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      countEl.textContent = `Showing ${filtered.length} of ${RECENT_PROJECTS.length} projects`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 liquid-glass rounded-[2rem]">
+            <p class="text-ink font-bold">No matching projects found.</p>
+            <button type="button" id="resetProjectSearch" class="mt-3 px-5 py-2 rounded-full fluid-pill-lavender text-xs font-bold">Show All Projects</button>
+          </div>`;
+        const resetBtn = document.getElementById('resetProjectSearch');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            activeProjectFilter = 'all';
+            projectSearchQuery = '';
+            document.getElementById('projectSearch').value = '';
+            updateFilterButtons('.proj-filter-btn', 'all', 'filter');
+            renderProjects();
+          });
+        }
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p, idx) => `
+        <article data-idx="${idx}" data-tilt style="transition-delay: ${(idx % 3) * 70}ms;" class="project-card liquid-glass glass-box reveal-box group cursor-pointer rounded-[2rem] flex flex-col p-2.5">
+          <div class="relative aspect-[4/3] overflow-hidden rounded-[1.4rem] bg-black/10 shadow-sm">
+            <img src="${p.img}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+              <span class="px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-white text-[10px] font-extrabold uppercase tracking-wider text-ink shadow-sm">${p.category}</span>
+              ${p.isNew ? '<span class="px-2.5 py-1 rounded-full fluid-pill-mint text-[10px] font-extrabold uppercase tracking-wider shadow-sm">New</span>' : ''}
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end justify-end p-3">
+              <span class="px-3.5 py-1 rounded-full fluid-pill-lavender text-xs font-bold">Zoom Photo</span>
+            </div>
+          </div>
+          <div class="px-2.5 pt-3.5 pb-2 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="text-base font-extrabold text-ink group-hover:text-gold-600 transition">${p.title}</h3>
+              <p class="text-xs text-ink/85 font-medium mt-1">${p.desc}</p>
+              ${p.details ? `<p class="text-[11px] text-ink/75 mt-2 pt-2 border-t border-white/50 leading-relaxed">${p.details}</p>` : ''}
+            </div>
+            <div class="pt-1">
+              <a href="${buildProjectWhatsAppUrl(p.title, p.category)}" target="_blank" rel="noopener noreferrer" class="project-wa-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full fluid-pill-mint text-xs font-extrabold transition">
+                ${WA_ICON_SVG}
+                <span>Get Quote</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.project-wa-btn').forEach(btn => {
+        btn.addEventListener('click', e => e.stopPropagation());
+      });
+      grid.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.getAttribute('data-idx'));
+          openLightbox(filtered, idx);
+        });
+      });
+
+      bindGlassMotion(grid);
+      initScrollReveal();
+      initParallaxEngine();
+
+      // Unique Partner Stage Invisible-to-Visible & Multi-Area Fly-In Choreography
+      const partnerStage = document.getElementById('partnerStage');
+      if (partnerStage) {
+        if ('IntersectionObserver' in window) {
+          const pObs = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                partnerStage.classList.add('partner-active');
+                pObs.unobserve(partnerStage);
+              }
+            });
+          }, { threshold: 0.18 });
+          pObs.observe(partnerStage);
+        } else {
+          partnerStage.classList.add('partner-active');
+        }
+
+        const replayBtn = document.getElementById('replayPartnerBtn');
+        if (replayBtn) {
+          replayBtn.addEventListener('click', () => {
+            partnerStage.classList.remove('partner-active');
+            void partnerStage.offsetWidth;
+            setTimeout(() => partnerStage.classList.add('partner-active'), 60);
+          });
+        }
+      }
+
+    }
+
+    function renderArchive() {
+      const grid = document.getElementById('archiveGrid');
+      const filtered = ARCHIVE_ITEMS.filter(a => activeArchiveTab === 'all' || a.category === activeArchiveTab);
+
+      grid.innerHTML = filtered.map((a, idx) => `
+        <article data-idx="${idx}" data-tilt style="transition-delay: ${(idx % 3) * 70}ms;" class="archive-card liquid-glass glass-box reveal-box group cursor-pointer rounded-[2rem] flex flex-col p-2.5">
+          <div class="relative aspect-[6/5] overflow-hidden bg-white/95 rounded-[1.4rem] p-1.5 shadow-sm">
+            <img src="${a.img}" alt="${a.title}" loading="lazy" class="w-full h-full object-contain transition duration-500 group-hover:scale-[1.04]" />
+            <div class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-white text-[10px] font-extrabold uppercase tracking-wider text-ink shadow-sm">${a.category}</div>
+          </div>
+          <div class="px-2.5 pt-3.5 pb-2 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-ink group-hover:text-gold-600 transition">${a.title}</h3>
+              <p class="text-xs text-ink/75 font-medium mt-1">${a.desc}</p>
+            </div>
+            <div class="pt-1">
+              <a href="${buildProjectWhatsAppUrl(a.title, a.category)}" target="_blank" rel="noopener noreferrer" class="archive-wa-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full fluid-pill-mint text-xs font-extrabold transition">
+                ${WA_ICON_SVG}
+                <span>Get Quote</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.archive-wa-btn').forEach(btn => {
+        btn.addEventListener('click', e => e.stopPropagation());
+      });
+      grid.querySelectorAll('.archive-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.getAttribute('data-idx'));
+          openLightbox(filtered, idx);
+        });
+      });
+
+      bindGlassMotion(grid);
+      initScrollReveal();
+    }
+
+    function updateFilterButtons(selector, activeVal, attr) {
+      document.querySelectorAll(selector).forEach(btn => {
+        const val = btn.dataset[attr];
+        if (val === activeVal) {
+          btn.classList.add('tab-active');
+        } else {
+          btn.classList.remove('tab-active');
+        }
+      });
+    }
+
+    function openLightbox(list, index) {
+      currentLightboxList = list;
+      currentLightboxIndex = index;
+      updateLightboxView();
+      document.getElementById('lightboxModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function updateLightboxView() {
+      const item = currentLightboxList[currentLightboxIndex];
+      if (!item) return;
+      document.getElementById('lbImage').src = item.img;
+      document.getElementById('lbImage').alt = item.title;
+      document.getElementById('lbCategory').textContent = item.category || 'ALF ZAIN Showcase';
+      document.getElementById('lbTitle').textContent = item.title;
+      document.getElementById('lbDesc').textContent = item.details ? `${item.desc} — ${item.details}` : (item.desc || '');
+      document.getElementById('lbCounter').textContent = `${currentLightboxIndex + 1} / ${currentLightboxList.length}`;
+      const lbWa = document.getElementById('lbWhatsappBtn');
+      if (lbWa) lbWa.href = buildProjectWhatsAppUrl(item.title, item.category);
+      const showNav = currentLightboxList.length > 1;
+      document.getElementById('lbPrev').classList.toggle('hidden', !showNav);
+      document.getElementById('lbNext').classList.toggle('hidden', !showNav);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Ensure fixed background video plays smoothly & stays locked
+      const bgVid = document.getElementById('bgHeroVideo');
+      if (bgVid) {
+        bgVid.muted = true;
+        const tryPlay = () => { bgVid.play().catch(() => {}); };
+        tryPlay();
+        window.addEventListener('pointerdown', tryPlay, { once: true });
+        window.addEventListener('touchstart', tryPlay, { once: true });
+      }
+
+      bindGlassMotion(document);
+      renderProjects();
+      renderArchive();
+      initScrollReveal();
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Cover zoom
+      const openCover = () => openLightbox([{
+        title: 'ALF ZAIN TECHNICAL SERVICE — 2026 Company Profile',
+        desc: 'Signage Solutions for a Brighter Tomorrow • Dubai, UAE',
+        category: 'Official Cover',
+        img: document.getElementById('heroCoverImg').src
+      }], 0);
+      document.getElementById('zoomCoverBtn').addEventListener('click', openCover);
+      document.getElementById('heroCoverImg').addEventListener('click', openCover);
+
+      // Service card quick inquiry jump
+      document.querySelectorAll('.service-quote-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const svc = btn.getAttribute('data-service-quote');
+          const sel = document.getElementById('qService');
+          if (sel) sel.value = svc;
+          document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+          showToast(`Selected "${svc}" in quote form`);
+        });
+      });
+
+      // Project filters & search
+      document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeProjectFilter = btn.dataset.filter;
+          updateFilterButtons('.proj-filter-btn', activeProjectFilter, 'filter');
+          renderProjects();
+        });
+      });
+
+      document.getElementById('projectSearch').addEventListener('input', e => {
+        projectSearchQuery = e.target.value;
+        renderProjects();
+      });
+
+      // Archive tabs
+      document.querySelectorAll('.archive-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeArchiveTab = btn.dataset.archive;
+          updateFilterButtons('.archive-tab-btn', activeArchiveTab, 'archive');
+          renderArchive();
+        });
+      });
+
+      // Lightbox controls
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      document.getElementById('lbPrev').addEventListener('click', () => {
+        currentLightboxIndex = (currentLightboxIndex - 1 + currentLightboxList.length) % currentLightboxList.length;
+        updateLightboxView();
+      });
+      document.getElementById('lbNext').addEventListener('click', () => {
+        currentLightboxIndex = (currentLightboxIndex + 1) % currentLightboxList.length;
+        updateLightboxView();
+      });
+      document.getElementById('lightboxModal').addEventListener('click', e => {
+        if (e.target.id === 'lightboxModal') closeLightbox();
+      });
+      document.addEventListener('keydown', e => {
+        const modal = document.getElementById('lightboxModal');
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft' && currentLightboxList.length > 1) {
+          currentLightboxIndex = (currentLightboxIndex - 1 + currentLightboxList.length) % currentLightboxList.length;
+          updateLightboxView();
+        }
+        if (e.key === 'ArrowRight' && currentLightboxList.length > 1) {
+          currentLightboxIndex = (currentLightboxIndex + 1) % currentLightboxList.length;
+          updateLightboxView();
+        }
+      });
+
+      // Copy buttons
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy')));
+      });
+
+      // Quote Form
+      let lastQuoteText = '';
+      document.getElementById('quoteForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('qName').value.trim();
+        const phone = document.getElementById('qPhone').value.trim();
+        const service = document.getElementById('qService').value;
+        const location = document.getElementById('qLocation').value.trim() || 'Dubai, UAE';
+        const details = document.getElementById('qDetails').value.trim();
+
+        lastQuoteText = `Hello ALF ZAIN Technical Service,\n\nName: ${name}\nPhone: ${phone}\nService: ${service}\nLocation: ${location}\nProject Details: ${details}`;
+
+        document.getElementById('quoteMessagePreview').textContent = lastQuoteText;
+        document.getElementById('quoteWhatsappLink').href = `https://wa.me/971526082580?text=${encodeURIComponent(lastQuoteText)}`;
+        document.getElementById('quoteResult').classList.remove('hidden');
+        showToast('Quote inquiry prepared!');
+      });
+
+      document.getElementById('copyQuoteBtn').addEventListener('click', () => {
+        if (lastQuoteText) copyText(lastQuoteText);
+      });
+
+      // Scroll to top button
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 450) {
+          scrollTopBtn.classList.remove('hidden');
+        } else {
+          scrollTopBtn.classList.add('hidden');
+        }
+      });
+      scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Background Video Controls
+      const bgVideo = document.getElementById('bgVideo');
+      const bgPlayToggle = document.getElementById('bgPlayToggle');
+      const bgPlayLabel = document.getElementById('bgPlayLabel');
+      const bgMuteToggle = document.getElementById('bgMuteToggle');
+      if (bgVideo) {
+        bgVideo.play().catch(() => {});
+        bgPlayToggle.addEventListener('click', () => {
+          if (bgVideo.paused) {
+            bgVideo.play().catch(() => {});
+            bgPlayLabel.textContent = 'Playing';
+            bgPlayToggle.querySelector('svg, i')?.setAttribute('data-lucide', 'pause');
+          } else {
+            bgVideo.pause();
+            bgPlayLabel.textContent = 'Paused';
+            bgPlayToggle.querySelector('svg, i')?.setAttribute('data-lucide', 'play');
+          }
+          if (window.lucide) lucide.createIcons();
+        });
+        bgMuteToggle.addEventListener('click', () => {
+          bgVideo.muted = !bgVideo.muted;
+          bgMuteToggle.innerHTML = bgVideo.muted
+            ? '<i data-lucide="volume-x" class="w-4 h-4"></i>'
+            : '<i data-lucide="volume-2" class="w-4 h-4"></i>';
+          if (window.lucide) lucide.createIcons();
+          showToast(bgVideo.muted ? 'Background video muted' : 'Background video sound on');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
